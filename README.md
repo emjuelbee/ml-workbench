@@ -30,6 +30,8 @@ In manufacturing, the people who understand the process best — quality, proces
 
 ML Workbench puts a guided modeling workflow in their hands: upload a CSV, pick what to predict, and get cross-validated models, ranked drivers, and per-prediction explanations they can take into a root cause discussion. It was originally built for engineers on a manufacturing quality team; this public version is a generalized rebuild with synthetic demo data.
 
+Protecting proprietary data was the other design driver. Many manufacturers are rightly cautious about sending process and quality data to cloud-based AI tools, because recipes, process windows, and defect history are core intellectual property. ML Workbench is built to run on a local machine or an internal server, so teams get advanced analytics — model comparison, driver analysis, explainable predictions — without that data ever leaving their network. (The hosted demo above is for synthetic sample data only.)
+
 ---
 
 ## Features
