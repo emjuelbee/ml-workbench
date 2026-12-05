@@ -2,9 +2,25 @@
 
 A no-code machine learning app that lets engineers and analysts build, compare, and explain predictive models on their own process data — without writing code.
 
-Built with Python, Streamlit, and scikit-learn. Everything runs locally; no data leaves the machine.
+Built with Python, Streamlit, and scikit-learn.
+
+**[▶ Try the live demo](https://ml-workbench-issywn6gpcbywrsxdkqzbz.streamlit.app/)** · no install needed
 
 ![Model comparison](screenshots/03_run_models.png)
+
+---
+
+## Try it in 2 minutes
+
+1. Download the demo dataset: **[process_demo.csv](https://raw.githubusercontent.com/emjuelbee/ml-workbench/main/data/process_demo.csv)** (right-click → Save link as)
+2. Open the **[live app](https://ml-workbench-issywn6gpcbywrsxdkqzbz.streamlit.app/)** and upload the file on the **Upload Data** step
+3. On **Configure**, choose `defect` as the response variable. The app detects the ~10% defect rate and offers class weighting.
+4. Go to **Run Models** and click **Run all models**
+5. Explore **Inspect & Refine** (variable importance, SHAP) and **Predict**
+
+> The free hosted app sleeps when idle. If you see a wake-up screen, click the button and give it about 30 seconds.
+>
+> The live demo is for the synthetic sample data. To use the app with real or confidential data, run it locally (below), where nothing leaves your machine.
 
 ---
 
@@ -67,9 +83,9 @@ ML Workbench puts a guided modeling workflow in their hands: upload a CSV, pick 
 
 ---
 
-## Quick start
+## Run it locally
 
-Requires Python 3.11 or newer.
+Requires Python 3.11 or newer. Running locally keeps all data on your machine.
 
 ```bash
 git clone https://github.com/emjuelbee/ml-workbench.git
