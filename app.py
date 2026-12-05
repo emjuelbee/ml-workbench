@@ -1246,7 +1246,6 @@ for k, v in defaults.items():
 
 with st.sidebar:
     st.title("🔬 ML Workbench")
-    st.caption("Local • No data leaves your machine")
     st.divider()
 
     steps = ["📂 Upload Data", "⚙️ Configure", "📊 Run Models", "🔍 Inspect & Refine", "🎯 Predict"]
@@ -1357,7 +1356,7 @@ with st.sidebar:
 
 if step == steps[0]:
     st.header("Upload Data")
-    st.write("Upload a CSV file. All processing runs locally — nothing is sent anywhere.")
+    st.write("Upload a CSV file.")
 
     uploaded = st.file_uploader("Choose a CSV file", type=["csv"])
     if uploaded:
