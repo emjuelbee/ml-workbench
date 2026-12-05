@@ -1,0 +1,14 @@
+# Windows download markers
+*:Zone.Identifier
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# App runtime files
+*.joblib
+server.log*
+server.pid

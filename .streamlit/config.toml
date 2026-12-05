@@ -1,0 +1,17 @@
+[server]
+# Port the app listens on
+port = 8501
+
+# Maximum CSV upload size in MB
+maxUploadSize = 200
+
+[browser]
+# Disable Streamlit's anonymous usage telemetry
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = true
+
+[runner]
+magicEnabled = false
