@@ -23,6 +23,17 @@ import datetime
 warnings.filterwarnings("ignore")
 
 from io import BytesIO
+import os
+
+# Parallel workers for training, cross-validation and importance.
+# Default 1 keeps memory low (each extra worker process loads its own copy of
+# the data and models), which matters on memory-capped hosts like Streamlit
+# Community Cloud. On a machine with plenty of RAM, set the environment
+# variable ML_WORKBENCH_N_JOBS=-1 to use every CPU core.
+try:
+    N_JOBS = int(os.environ.get("ML_WORKBENCH_N_JOBS", "1"))
+except ValueError:
+    N_JOBS = 1
 
 
 @st.cache_resource(show_spinner="Loading libraries...")
@@ -287,7 +298,7 @@ def get_estimators(task: str, class_weight: str = None) -> dict:
             "Linear Regression":  LinearRegression(),
             "Ridge Regression":   Ridge(alpha=1.0),
             "Lasso Regression":   Lasso(alpha=0.1, max_iter=5000),
-            "Random Forest":      RandomForestRegressor(n_estimators=200, random_state=42, n_jobs=-1),
+            "Random Forest":      RandomForestRegressor(n_estimators=200, random_state=42, n_jobs=N_JOBS),
             "Gradient Boosting":  GradientBoostingRegressor(n_estimators=200, random_state=42),
         }
     else:
@@ -298,7 +309,7 @@ def get_estimators(task: str, class_weight: str = None) -> dict:
             "Ridge LogReg (C=0.1)": LogisticRegression(C=0.1, max_iter=1000, random_state=42,
                                                         class_weight=cw),
             "Random Forest":        RandomForestClassifier(n_estimators=200, random_state=42,
-                                                            n_jobs=-1, class_weight=cw),
+                                                            n_jobs=N_JOBS, class_weight=cw),
             "Gradient Boosting":    GradientBoostingClassifier(n_estimators=200, random_state=42),
             "SVM (RBF kernel)":     SVC(probability=True, random_state=42, class_weight=cw),
         }
@@ -315,7 +326,7 @@ def cv_score(pipeline, X, y, task: str, n_splits: int = 5):
         kf = KFold(n_splits=n_splits, shuffle=True, random_state=42)
     else:
         kf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=42)
-    scores = cross_val_score(pipeline, X, y, cv=kf, scoring=scoring, n_jobs=-1)
+    scores = cross_val_score(pipeline, X, y, cv=kf, scoring=scoring, n_jobs=N_JOBS)
     return scores.mean(), scores.std()
 
 
@@ -384,7 +395,7 @@ def compute_permutation_importance(pipeline, X: pd.DataFrame, y, task: str) -> p
     """
     scoring = "r2" if task == "regression" else "accuracy"
     result = permutation_importance(pipeline, X, y, n_repeats=10,
-                                    random_state=42, n_jobs=-1, scoring=scoring)
+                                    random_state=42, n_jobs=N_JOBS, scoring=scoring)
     imp = pd.Series(result.importances_mean, index=X.columns)
     imp = imp.clip(lower=0)
     total = imp.sum()
@@ -2642,7 +2653,7 @@ elif step == steps[3]:
                     search = RandomizedSearchCV(
                         pipe_tune, param_dist,
                         n_iter=n_iter_search, cv=kf_tune,
-                        scoring=scoring, n_jobs=-1, random_state=42,
+                        scoring=scoring, n_jobs=N_JOBS, random_state=42,
                     )
                     search.fit(X, y)
 
