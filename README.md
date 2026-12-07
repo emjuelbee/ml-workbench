@@ -98,6 +98,12 @@ streamlit run app.py
 
 The app opens at http://localhost:8501.
 
+By default the app trains in a single process to keep memory low (the hosted demo runs on a ~1 GB container). On a machine with plenty of RAM, use every CPU core for faster training:
+
+```bash
+ML_WORKBENCH_N_JOBS=-1 streamlit run app.py
+```
+
 ### Try it with demo data
 
 `data/process_demo.csv` is a synthetic manufacturing dataset (2,000 parts, about 10% defective). Upload it, choose `defect` as the response variable, and run the models. The file includes an ID column and a constant column so you can see the automatic exclusion at work.
