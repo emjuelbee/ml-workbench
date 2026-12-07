@@ -1481,6 +1481,17 @@ elif step == steps[1]:
 
     if resp:
         task = detect_task(df[resp])
+        if cur_resp is not None and resp != cur_resp:
+            # New response variable: results from the previous one no longer apply
+            for _k in ("label_encoder", "results_df", "fitted_models", "feature_importances",
+                       "selected_model", "baseline_scores", "removed_vars",
+                       "removed_vars_meta", "_report_pdf"):
+                st.session_state[_k] = defaults[_k] if not isinstance(defaults[_k], (dict, list)) \
+                    else type(defaults[_k])()
+            for _k in ("minority_class_idx", "display_metric", "tune_best_params",
+                       "tune_best_pipeline", "tune_best_score", "tune_cur_score",
+                       "tune_improvement", "last_input_df"):
+                st.session_state.pop(_k, None)
         st.session_state.response = resp
         st.session_state.task = task
 
